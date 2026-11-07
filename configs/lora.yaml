@@ -1,0 +1,35 @@
+# QLoRA fine-tune of Qwen2.5-1.5B-Instruct (4-bit) on CORD v2 receipts.
+# Run: uv run mlx_lm.lora --config configs/lora.yaml
+model: mlx-community/Qwen2.5-1.5B-Instruct-4bit
+train: true
+data: data/processed
+fine_tune_type: lora
+optimizer: adamw
+mask_prompt: true
+grad_checkpoint: true
+
+seed: 42
+batch_size: 2
+# 800 train examples / batch 2 = 400 iters per epoch -> 1.75 epochs.
+iters: 700
+num_layers: 16
+# Train p99 is 896 tokens (max 1257); the few longer examples get truncated.
+max_seq_length: 1024
+
+learning_rate: 1.0e-4
+lr_schedule:
+  name: cosine_decay
+  warmup: 50
+  warmup_init: 1.0e-6
+  arguments: [1.0e-4, 650, 1.0e-6]
+
+lora_parameters:
+  rank: 16
+  scale: 20.0
+  dropout: 0.05
+
+steps_per_report: 10
+steps_per_eval: 100
+val_batches: 25
+save_every: 100
+adapter_path: adapters
