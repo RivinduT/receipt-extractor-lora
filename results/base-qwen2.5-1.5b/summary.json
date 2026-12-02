@@ -1,0 +1,107 @@
+{
+  "name": "base-qwen2.5-1.5b",
+  "backend": "mlx",
+  "model": null,
+  "adapter_path": null,
+  "data": "data/processed/test_raw.jsonl",
+  "max_retries": 1,
+  "n": 100,
+  "precision": 0.25712553062462096,
+  "recall": 0.3614663256606991,
+  "f1": 0.3004961020552799,
+  "doc_exact_match": 0.0,
+  "tp": 424,
+  "fp": 1225,
+  "fn": 749,
+  "per_field": {
+    "item.name": {
+      "precision": 0.6514522821576764,
+      "recall": 0.6254980079681275,
+      "f1": 0.6382113821138211,
+      "support": 251
+    },
+    "item.quantity": {
+      "precision": 0.5483870967741935,
+      "recall": 0.6181818181818182,
+      "f1": 0.5811965811965812,
+      "support": 220
+    },
+    "item.unit_price": {
+      "precision": 0.06477732793522267,
+      "recall": 0.23880597014925373,
+      "f1": 0.10191082802547773,
+      "support": 67
+    },
+    "item.price": {
+      "precision": 0.14112903225806453,
+      "recall": 0.14227642276422764,
+      "f1": 0.14170040485829957,
+      "support": 246
+    },
+    "subtotal": {
+      "precision": 0.12244897959183673,
+      "recall": 0.18461538461538463,
+      "f1": 0.14723926380368096,
+      "support": 65
+    },
+    "tax": {
+      "precision": 0.0547945205479452,
+      "recall": 0.09302325581395349,
+      "f1": 0.06896551724137931,
+      "support": 43
+    },
+    "service_charge": {
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "support": 12
+    },
+    "discount": {
+      "precision": 0.06666666666666667,
+      "recall": 0.6666666666666666,
+      "f1": 0.1212121212121212,
+      "support": 6
+    },
+    "total": {
+      "precision": 0.17346938775510204,
+      "recall": 0.17894736842105263,
+      "f1": 0.1761658031088083,
+      "support": 95
+    },
+    "cash": {
+      "precision": 0.19480519480519481,
+      "recall": 0.22388059701492538,
+      "f1": 0.20833333333333334,
+      "support": 67
+    },
+    "change": {
+      "precision": 0.2361111111111111,
+      "recall": 0.30357142857142855,
+      "f1": 0.265625,
+      "support": 56
+    },
+    "credit_card": {
+      "precision": 0.017857142857142856,
+      "recall": 0.0625,
+      "f1": 0.02777777777777778,
+      "support": 16
+    },
+    "item_count": {
+      "precision": 0.14492753623188406,
+      "recall": 0.3448275862068966,
+      "f1": 0.20408163265306123,
+      "support": 29
+    }
+  },
+  "first_try_valid_json_rate": 0.97,
+  "valid_json_rate": 0.98,
+  "mean_attempts": 1.03,
+  "latency_mean_s": 4.445048241650657,
+  "latency_p50_s": 3.759884457998851,
+  "latency_p95_s": 9.253941072306043,
+  "mean_input_tokens": 243.21,
+  "mean_output_tokens": 215.47,
+  "price_in_per_m_usd": 0.0,
+  "price_out_per_m_usd": 0.0,
+  "cost_per_1k_docs_usd": 0.0
+}
